@@ -1,0 +1,43 @@
+-- Tabela de funcionários (staff)
+create table public.staff (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  role text not null default 'funcionario', -- ex: 'admin','funcionario'
+  created_at timestamptz default now()
+);
+
+-- Tabela de clientes (opcional)
+create table public.clientes (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null,
+  telefone text,
+  email text,
+  created_at timestamptz default now()
+);
+
+-- Tabela de agendamentos
+create table public.agendamentos (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid REFERENCES auth.users (id),
+  staff_id uuid references public.staff (id),
+  cliente_id uuid references public.clientes (id),
+  nome_cliente text,
+  nome_pet text,
+  servico text,
+  data date not null,
+  hora time not null,
+  duracao_minutes integer default 60,
+  status text default 'agendado', -- agendado, concluido, cancelado
+  observacoes text,
+  created_at timestamptz default now()
+);
+
+-- Indexes úteis
+create index on public.agendamentos (data);
+create index on public.agendamentos (staff_id);
+
+
+
+
+
+Schema SQL (cole no SQL editor do Supabase)
